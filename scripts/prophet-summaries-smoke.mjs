@@ -19,7 +19,8 @@ for (const [, titleId, content] of dialogs) {
 }
 const fallback = [...html.matchAll(/<noscript>(.*?)<\/noscript>/gs)].map((match) => stripComments(match[1])).join("");
 assert.equal([...fallback.matchAll(/<details\b/g)].length, books.length);
-const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("'", "&#x27;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const HTML_ESCAPE = { "&": "&amp;", "'": "&#x27;", '"': "&quot;", "<": "&lt;", ">": "&gt;" };
+const escapeHtml = (text) => text.replace(/[&'"<>]/g, (ch) => HTML_ESCAPE[ch]);
 for (const book of books) {
   assert.ok(fallback.includes(escapeHtml(book.summary)), `${book.title} missing static summary`);
   assert.ok(fallback.includes(escapeHtml(book.takeaway)), `${book.title} missing takeaway`);
